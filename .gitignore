@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+experiments/results/*.csv
+!experiments/results/.gitkeep
+.pytest_cache/

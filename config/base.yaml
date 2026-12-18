@@ -1,0 +1,58 @@
+# Baseline configuration — approved 2026-12-07 (Audit Phase B).
+# Scenario A baseline policy is FIFO. All values are synthetic
+# illustrative assumptions, not real SOC data.
+# All values are synthetic illustrative assumptions, not real SOC data.
+duration_hours: 8.0
+arrival_rate: 9.0
+analysts: 2
+policy: FIFO
+service_distribution: lognormal
+service_sigma: 0.6
+severity_probs:
+  Critical: 0.08
+  High: 0.22
+  Medium: 0.35
+  Low: 0.35
+source_probs:
+  SIEM: 0.40
+  Firewall: 0.25
+  IDS/IPS: 0.20
+  EDR: 0.15
+fp_probs:
+  Critical: 0.15
+  High: 0.30
+  Medium: 0.50
+  Low: 0.65
+service_mean_tp:
+  Critical: 25.0
+  High: 18.0
+  Medium: 12.0
+  Low: 7.0
+service_mean_fp:
+  Critical: 12.5
+  High: 9.0
+  Medium: 6.0
+  Low: 3.5
+surge_enabled: false
+surge_multiplier: 2.5
+surge_start_min: 120.0
+surge_duration_min: 60.0
+surge_severity_probs:
+  Critical: 0.20
+  High: 0.30
+  Medium: 0.30
+  Low: 0.20
+correlation_enabled: false
+correlation_window_min: 10.0
+correlation_extra_min_per_child: 2.0
+sla_thresholds_min:
+  Critical: 15.0
+  High: 60.0
+  Medium: 240.0
+  Low: 480.0
+escalation_wait_min: 60.0
+drain_timeout_min: 240.0
+analyst_hourly_cost: 30.0
+penalty_per_sla_violation: 200.0
+seed: 1000
+replications: 30

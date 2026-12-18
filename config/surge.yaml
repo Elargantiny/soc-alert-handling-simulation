@@ -1,0 +1,17 @@
+# Surge presets.
+mild:
+  surge_multiplier: 1.5
+  surge_start_min: 120.0
+  surge_duration_min: 30.0
+severe:
+  surge_multiplier: 2.5
+  surge_start_min: 120.0
+  surge_duration_min: 60.0
+short:
+  surge_multiplier: 3.0
+  surge_start_min: 60.0
+  surge_duration_min: 15.0
+long:
+  surge_multiplier: 2.0
+  surge_start_min: 120.0
+  surge_duration_min: 120.0

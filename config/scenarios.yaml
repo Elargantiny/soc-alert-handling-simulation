@@ -1,0 +1,33 @@
+# Named scenarios A-H (Phase 1 §13). Each entry is an override of base.yaml.
+# C, E, F vary a parameter in a loop; see src/experiments.py.
+A:
+  description: Baseline SOC with 2 analysts, FIFO, no surge, no correlation
+  analysts: 2
+  policy: FIFO
+  surge_enabled: false
+  correlation_enabled: false
+B:
+  description: High alert volume / cyberattack surge
+  surge_enabled: true
+  surge_multiplier: 2.5
+  surge_start_min: 120.0
+  surge_duration_min: 60.0
+C:
+  description: Staffing levels 1, 2, 3, 4, 5 analysts
+  analysts: [1, 2, 3, 4, 5]
+D:
+  description: FIFO versus severity-priority scheduling
+  policy: [FIFO, PRIORITY]
+E:
+  description: Different alert arrival rates
+  arrival_rate: [6.0, 9.0, 12.0, 15.0]
+F:
+  description: Different false-positive rates (scale factor)
+  fp_scale: [0.5, 1.0, 1.5]
+G:
+  description: Alert correlation enabled versus disabled
+  correlation_enabled: [false, true]
+H:
+  description: Cost versus SLA optimisation (staffing x policy)
+  analysts: [1, 2, 3, 4, 5]
+  policy: [FIFO, PRIORITY]
